@@ -1,0 +1,327 @@
+/* ===== STOCK ALERTS — Editorial Style ===== */
+
+/* HERO */
+.sa-hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.7) brightness(0.25); }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #070707 0%, rgba(7,7,7,0.6) 55%, transparent 100%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    .label { margin-bottom: 1rem; display: block; }
+  }
+
+  &__title { color: #E6E8DA; margin-bottom: 0.5rem; }
+
+  &__script { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+
+  &__tag {
+    position: absolute;
+    right: 2.5rem;
+    bottom: 3rem;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    z-index: 2;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(230,232,218,0.18);
+  }
+}
+
+/* MARQUEE */
+.marquee-strip {
+  overflow: hidden;
+  background: #FF3D00;
+  padding: 0.85rem 0;
+
+  .marquee-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #070707;
+    padding: 0 1.5rem;
+  }
+
+  .marquee-sep {
+    font-size: 0.65rem;
+    color: rgba(7,7,7,0.4);
+  }
+}
+
+/* SUMMARY BANNER */
+.sa-summary {
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 3rem;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(230,232,218,0.06);
+  flex-wrap: wrap;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &__val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: #E6E8DA;
+  }
+
+  &__lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(230,232,218,0.3);
+  }
+}
+
+.summary-divider {
+  width: 1px;
+  height: 3rem;
+  background: rgba(230,232,218,0.1);
+}
+
+/* LOADING / ERROR */
+.sa-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 6rem 0;
+
+  .loader-ring {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255,61,0,0.2);
+    border-top-color: #FF3D00;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.sa-error {
+  padding: 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ALERTS GRID */
+.sa-grid {
+  padding: 2rem 3rem 4rem;
+}
+
+.sa-section {
+  margin-bottom: 2rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0 1rem;
+    border-bottom: 1px solid rgba(230,232,218,0.06);
+    margin-bottom: 0.5rem;
+  }
+
+  &__dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &.critical { background: #FF3D00; box-shadow: 0 0 8px #FF3D00; }
+    &.warning  { background: #f59e0b; }
+    &.ok       { background: #10b981; }
+  }
+
+  &__title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem) !important;
+    color: #E6E8DA;
+  }
+
+  &__count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: rgba(230,232,218,0.3);
+    margin-left: auto;
+    border: 1px solid rgba(230,232,218,0.1);
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+  }
+}
+
+/* ALERT ROW */
+.alert-row {
+  border-bottom: 1px solid rgba(230,232,218,0.04);
+}
+
+.alert-card {
+  display: grid;
+  grid-template-columns: 200px 1fr 180px 80px;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 0;
+  transition: background 0.2s;
+  border-radius: 2px;
+
+  &:hover { background: rgba(255,61,0,0.03); padding: 1.25rem 0.75rem; }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  &.critical .alert-card__name { color: #FF3D00; }
+  &.warning  .alert-card__name { color: #f59e0b; }
+  &.ok       .alert-card__name { color: #E6E8DA; }
+
+  &__left { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  &__name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  &__sku {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(230,232,218,0.25);
+  }
+
+  &__bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(230,232,218,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  &__pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: rgba(230,232,218,0.4);
+    min-width: 2.5rem;
+    text-align: right;
+  }
+
+  &__metrics {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .am__sep {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      color: rgba(230,232,218,0.2);
+    }
+  }
+
+  &__badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+}
+
+.am {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  &__val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #E6E8DA;
+    line-height: 1;
+  }
+
+  &__lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(230,232,218,0.25);
+  }
+}
+
+/* EMPTY */
+.sa-empty {
+  padding: 6rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+
+  .label { opacity: 0.25; }
+}
+
+/* FOOTER */
+.footer-strip {
+  border-top: 1px solid rgba(230,232,218,0.06);
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .label { opacity: 0.3; }
+}

@@ -1,0 +1,12 @@
+global using OmniShelfLink.Domain.Entities;
+global using OmniShelfLink.Domain.Enums;
+global using OmniShelfLink.Domain.Exceptions;
+global using OmniShelfLink.Domain.Interfaces;
+global using OmniShelfLink.Application.DTOs;
+global using OmniShelfLink.Application.Commands;
+global using OmniShelfLink.Application.Queries;
+global using OmniShelfLink.Application.Handlers;
+global using OmniShelfLink.Infrastructure.Persistence;
+global using OmniShelfLink.Infrastructure.Repositories;
+global using OmniShelfLink.Application.Validators;
+global using OmniShelfLink.API.Middleware;

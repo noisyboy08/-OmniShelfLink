@@ -1,0 +1,36 @@
+# Build/Output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ist/
+.angular/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# User/IDE settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Databases & Volumes
+sqlserver_data/
+*.mdf
+*.ldf
+
+# System & OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# App data and credentials
+.gemini/
+appsettings.Development.json
+appsettings.local.json
+.env
+*.usersecrets

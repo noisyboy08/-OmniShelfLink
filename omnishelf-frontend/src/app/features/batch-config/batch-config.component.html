@@ -1,0 +1,148 @@
+<!-- BATCH CONFIG — Editorial Dispatch Form -->
+
+<!-- PAGE HEADER -->
+<section class="bc-hero grain">
+  <div class="bc-hero__bg">
+    <img src="assets/dispatch_global.png" alt="Dispatch" />
+    <div class="bc-hero__overlay"></div>
+  </div>
+  <div class="bc-hero__content">
+    <span class="label">BATCH DISPATCH ENGINE</span>
+    <h1 class="bc-hero__title display-xl">
+      DISPATCH<br/><span class="text-orange">BATCH</span>
+    </h1>
+    <p class="bc-hero__script script">Configure &amp; launch</p>
+  </div>
+  <div class="bc-hero__side">BATCH CONFIG</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <ng-container *ngFor="let t of tickers">
+      <span class="marquee-item">{{ t }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+    <ng-container *ngFor="let t of tickers">
+      <span class="marquee-item">{{ t }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="bc-body">
+
+  <!-- FORM PANEL -->
+  <div class="bc-form-panel">
+    <p class="label" style="margin-bottom:2rem">DISPATCH PARAMETERS</p>
+
+    <form [formGroup]="form" (ngSubmit)="onDispatch()" class="bc-form">
+
+      <!-- Batch ID -->
+      <div class="field" [class.field--error]="form.get('batchId')?.invalid && form.get('batchId')?.touched">
+        <label class="field__label">BATCH ID</label>
+        <div class="field__input-wrap">
+          <input type="number" formControlName="batchId" placeholder="e.g. 42" class="field__input" id="batchId" />
+          <span class="field__unit">#</span>
+        </div>
+        <span class="field__err" *ngIf="form.get('batchId')?.invalid && form.get('batchId')?.touched">
+          Required — enter a valid batch number
+        </span>
+      </div>
+
+      <!-- Threshold Row -->
+      <div class="field-row">
+        <div class="field" [class.field--error]="thresholdError">
+          <label class="field__label">MIN WEIGHT THRESHOLD</label>
+          <div class="field__input-wrap">
+            <input type="number" formControlName="minimumWeightKg" class="field__input" id="minWeight" />
+            <span class="field__unit">KG</span>
+          </div>
+        </div>
+        <div class="field__or">OR</div>
+        <div class="field" [class.field--error]="thresholdError">
+          <label class="field__label">MIN VALUE THRESHOLD</label>
+          <div class="field__input-wrap">
+            <span class="field__unit left">₹</span>
+            <input type="number" formControlName="minimumValueINR" class="field__input pl" id="minValue" />
+          </div>
+        </div>
+      </div>
+      <p class="threshold-hint" *ngIf="thresholdError">
+        ⚠ At least one threshold must be greater than zero
+      </p>
+
+      <!-- Optional Driver Details -->
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label">VEHICLE NUMBER <span class="optional">(OPTIONAL)</span></label>
+          <input type="text" formControlName="vehicleNumber" placeholder="MH12-AB-1234" class="field__input" id="vehicle" />
+        </div>
+        <div class="field">
+          <label class="field__label">DRIVER NAME <span class="optional">(OPTIONAL)</span></label>
+          <input type="text" formControlName="driverName" placeholder="Ramesh Kumar" class="field__input" id="driver" />
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="dispatch-btn" [disabled]="!isFormValid" id="dispatchSubmit">
+        <span *ngIf="!isDispatching">DISPATCH NOW</span>
+        <span *ngIf="isDispatching" class="btn-loading">
+          <span class="btn-ring"></span> DISPATCHING...
+        </span>
+      </button>
+    </form>
+  </div>
+
+  <!-- RESULT PANEL -->
+  <div class="bc-result-panel">
+
+    <!-- SUCCESS -->
+    <div class="result-card result-card--success" *ngIf="dispatchResult">
+      <div class="result-card__header">
+        <span class="result-card__icon">✓</span>
+        <div>
+          <p class="label">DISPATCH CONFIRMED</p>
+          <h2 class="display-md text-orange">BATCH #{{ dispatchResult.batchId }}</h2>
+        </div>
+      </div>
+      <div class="result-card__stats">
+        <div class="rs">
+          <span class="rs__val">#{{ dispatchResult.manifestId }}</span>
+          <span class="rs__lbl">MANIFEST ID</span>
+        </div>
+        <div class="rs">
+          <span class="rs__val">{{ dispatchResult.clusterZone }}</span>
+          <span class="rs__lbl">CLUSTER ZONE</span>
+        </div>
+        <div class="rs">
+          <span class="rs__val">{{ dispatchResult.totalRouteStops }}</span>
+          <span class="rs__lbl">ROUTE STOPS</span>
+        </div>
+      </div>
+      <p class="result-card__msg">{{ dispatchResult.message }}</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="result-card result-card--error" *ngIf="errorMessage">
+      <div class="result-card__header">
+        <span class="result-card__icon error-icon">✕</span>
+        <div>
+          <p class="label">DISPATCH FAILED</p>
+          <h2 class="display-md">RETRY REQUIRED</h2>
+        </div>
+      </div>
+      <p class="result-card__msg">{{ errorMessage }}</p>
+    </div>
+
+    <!-- IDLE -->
+    <div class="idle-state" *ngIf="!dispatchResult && !errorMessage && !isDispatching">
+      <div class="idle-state__big display-xl">
+        <span>READY</span>
+      </div>
+      <p class="label">CONFIGURE &amp; DISPATCH A BATCH FROM THE FORM</p>
+    </div>
+  </div>
+
+</div>

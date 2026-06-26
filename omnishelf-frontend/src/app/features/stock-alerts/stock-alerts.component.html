@@ -1,0 +1,153 @@
+<!-- STOCK ALERTS — Editorial Style -->
+
+<section class="sa-hero grain">
+  <div class="sa-hero__bg">
+    <img src="assets/hero_warehouse.png" alt="Warehouse" />
+    <div class="sa-hero__overlay"></div>
+  </div>
+  <div class="sa-hero__content">
+    <span class="label">INVENTORY INTELLIGENCE</span>
+    <h1 class="display-xl sa-hero__title">
+      STOCK<br/><span class="text-orange">ALERTS</span>
+    </h1>
+    <p class="script sa-hero__script">Real-time depletion</p>
+  </div>
+  <div class="sa-hero__tag">INVENTORY</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <ng-container *ngFor="let t of tickers">
+      <span class="marquee-item">{{ t }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+    <ng-container *ngFor="let t of tickers">
+      <span class="marquee-item">{{ t }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+  </div>
+</div>
+
+<!-- SUMMARY BANNER -->
+<div class="sa-summary" *ngIf="!isLoading && !error">
+  <div class="summary-stat">
+    <span class="summary-stat__val">{{ criticalCount }}</span>
+    <span class="summary-stat__lbl">CRITICAL</span>
+  </div>
+  <div class="summary-divider"></div>
+  <div class="summary-stat">
+    <span class="summary-stat__val">{{ warningCount }}</span>
+    <span class="summary-stat__lbl">WARNING</span>
+  </div>
+  <div class="summary-divider"></div>
+  <div class="summary-stat">
+    <span class="summary-stat__val">{{ okCount }}</span>
+    <span class="summary-stat__lbl">HEALTHY</span>
+  </div>
+  <div class="summary-divider"></div>
+  <div class="summary-stat">
+    <span class="summary-stat__val">{{ alerts.length }}</span>
+    <span class="summary-stat__lbl">TOTAL SKUs</span>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="sa-loading" *ngIf="isLoading">
+  <div class="loader-ring"></div>
+  <span class="label">SCANNING INVENTORY...</span>
+</div>
+
+<!-- ERROR -->
+<div class="sa-error" *ngIf="error">
+  <h2 class="display-md text-orange">CONNECTION LOST</h2>
+  <p class="label">{{ error }}</p>
+</div>
+
+<!-- ALERTS GRID -->
+<section class="sa-grid" *ngIf="!isLoading && !error">
+
+  <!-- CRITICAL SECTION -->
+  <div class="sa-section" *ngIf="criticalAlerts.length > 0">
+    <div class="sa-section__header">
+      <span class="sa-section__dot critical"></span>
+      <h2 class="display-md sa-section__title">CRITICAL</h2>
+      <span class="sa-section__count">{{ criticalAlerts.length }}</span>
+    </div>
+    <div class="alert-row" *ngFor="let a of criticalAlerts">
+      <ng-container *ngTemplateOutlet="alertCard; context: { $implicit: a }"></ng-container>
+    </div>
+  </div>
+
+  <!-- WARNING SECTION -->
+  <div class="sa-section" *ngIf="warningAlerts.length > 0">
+    <div class="sa-section__header">
+      <span class="sa-section__dot warning"></span>
+      <h2 class="display-md sa-section__title">WARNING</h2>
+      <span class="sa-section__count">{{ warningAlerts.length }}</span>
+    </div>
+    <div class="alert-row" *ngFor="let a of warningAlerts">
+      <ng-container *ngTemplateOutlet="alertCard; context: { $implicit: a }"></ng-container>
+    </div>
+  </div>
+
+  <!-- HEALTHY SECTION -->
+  <div class="sa-section" *ngIf="okAlerts.length > 0">
+    <div class="sa-section__header">
+      <span class="sa-section__dot ok"></span>
+      <h2 class="display-md sa-section__title">HEALTHY</h2>
+      <span class="sa-section__count">{{ okAlerts.length }}</span>
+    </div>
+    <div class="alert-row" *ngFor="let a of okAlerts">
+      <ng-container *ngTemplateOutlet="alertCard; context: { $implicit: a }"></ng-container>
+    </div>
+  </div>
+
+  <!-- EMPTY -->
+  <div class="sa-empty" *ngIf="alerts.length === 0">
+    <h2 class="display-lg text-orange">ALL CLEAR</h2>
+    <p class="label">No inventory alerts detected</p>
+  </div>
+</section>
+
+<!-- ALERT CARD TEMPLATE -->
+<ng-template #alertCard let-a>
+  <div class="alert-card" [class.critical]="a.alertLevel === 'CRITICAL'" [class.warning]="a.alertLevel === 'WARNING'" [class.ok]="a.alertLevel === 'OK'">
+    <div class="alert-card__left">
+      <div class="alert-card__name">{{ a.productName }}</div>
+      <div class="alert-card__sku">SKU: {{ a.sku }}</div>
+    </div>
+
+    <div class="alert-card__bar-wrap">
+      <div class="alert-card__bar">
+        <div class="alert-card__fill"
+             [style.width.%]="stockPercent(a)"
+             [style.background]="alertColor(a.alertLevel)">
+        </div>
+      </div>
+      <span class="alert-card__pct">{{ stockPercent(a) }}%</span>
+    </div>
+
+    <div class="alert-card__metrics">
+      <div class="am">
+        <span class="am__val">{{ a.quantityAvailable }}</span>
+        <span class="am__lbl">AVAILABLE</span>
+      </div>
+      <span class="am__sep">/</span>
+      <div class="am">
+        <span class="am__val">{{ a.reorderThreshold }}</span>
+        <span class="am__lbl">THRESHOLD</span>
+      </div>
+    </div>
+
+    <div class="alert-card__badge" [style.color]="alertColor(a.alertLevel)">
+      {{ a.alertLevel }}
+    </div>
+  </div>
+</ng-template>
+
+<!-- FOOTER -->
+<footer class="footer-strip">
+  <span class="label">OMNISHELFLINK · INVENTORY INTELLIGENCE</span>
+  <span class="label">AUTO-REFRESH: 60s</span>
+</footer>

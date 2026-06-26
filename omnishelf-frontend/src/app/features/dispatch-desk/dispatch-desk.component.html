@@ -1,0 +1,180 @@
+<!-- DISPATCH DESK — Hero editorial layout -->
+
+<!-- HERO SECTION -->
+<section class="hero grain">
+  <div class="hero__bg">
+    <img src="assets/hero_warehouse.png" alt="Warehouse" />
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="hero__content">
+    <div class="hero__meta">
+      <span class="label">PUNE · TIER-2 SUPPLY CHAIN</span>
+      <span class="label">EST. FMCG DISTRIBUTION</span>
+    </div>
+
+    <h1 class="hero__title display-xl">
+      OMNI<br/>
+      <span class="text-orange">SHELF</span><br/>
+      LINK
+    </h1>
+
+    <p class="hero__script script">Kirana to Distributor</p>
+
+    <p class="hero__sub">
+      WE ROUTE EVERY ORDER FROM SHELF TO WAREHOUSE —<br/>
+      BY ROAD, BY CLUSTER, BY REAL-TIME DATA.
+    </p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__val">{{ pendingOrders.length }}</span>
+        <span class="stat__lbl">PENDING ORDERS</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__val">{{ clusters.length }}</span>
+        <span class="stat__lbl">ACTIVE ZONES</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__val">{{ totalWeight | number:'1.0-0' }}</span>
+        <span class="stat__lbl">KG QUEUED</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__side-label">
+    <span>DISPATCH DESK</span>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <ng-container *ngFor="let item of marqueeItems">
+      <span class="marquee-item">{{ item }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+    <ng-container *ngFor="let item of marqueeItems">
+      <span class="marquee-item">{{ item }}</span>
+      <span class="marquee-sep">▶▶</span>
+    </ng-container>
+  </div>
+</div>
+
+<!-- SERVICES / ORDERS SECTION -->
+<section class="services grain">
+  <div class="services__bg">
+    <img src="assets/services_trucks.png" alt="Fleet" />
+    <div class="services__overlay"></div>
+  </div>
+
+  <div class="services__headline">
+    <h2 class="display-xl services__big-text">PENDING<br/>ORDERS</h2>
+    <span class="services__script script">All in motion</span>
+  </div>
+
+  <div class="services__grid" *ngIf="!isLoading">
+    <div class="order-card hover-lift" *ngFor="let order of pendingOrders">
+      <div class="order-card__header">
+        <span class="order-card__zone">{{ order.clusterZone }}</span>
+        <span class="order-card__status" [style.color]="getStatusColor(order.status)">
+          {{ order.status | uppercase }}
+        </span>
+      </div>
+      <div class="order-card__store">{{ order.storeName }}</div>
+      <div class="order-card__id">#BATCH-{{ order.batchId }}</div>
+      <div class="order-card__metrics">
+        <div class="metric">
+          <span class="metric__val">{{ order.totalWeightKg | number:'1.1-1' }}<em>KG</em></span>
+        </div>
+        <div class="metric">
+          <span class="metric__val">₹{{ order.totalValueINR | number:'1.0-0' }}</span>
+        </div>
+      </div>
+      <div class="order-card__items">
+        <span class="item-tag" *ngFor="let item of order.lineItems | slice:0:3">
+          {{ item.productName }} ×{{ item.requestedQty }}
+        </span>
+        <span class="item-tag more" *ngIf="order.lineItems.length > 3">
+          +{{ order.lineItems.length - 3 }} more
+        </span>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="pendingOrders.length === 0">
+      <span class="display-md text-orange">ALL CLEAR</span>
+      <p>No pending orders in the queue</p>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loader-ring"></div>
+    <span class="label">FETCHING ORDERS...</span>
+  </div>
+</section>
+
+<!-- CLUSTER ZONES SECTION -->
+<section class="clusters-section">
+  <div class="clusters-section__header">
+    <div>
+      <p class="label">DISTRIBUTION CLUSTERS</p>
+      <h2 class="display-lg">ROUTE<br/><span class="text-orange">ZONES</span></h2>
+    </div>
+    <p class="clusters-section__sub">
+      FIND THE RIGHT CLUSTER FOR YOUR GOODS<br/>
+      WITH GUARANTEED DELIVERY MANIFESTS
+    </p>
+  </div>
+
+  <div class="clusters-grid">
+    <div class="cluster-card" *ngFor="let c of clusters">
+      <div class="cluster-card__zone-label">{{ c.zone }}</div>
+      <div class="cluster-card__title display-md">{{ c.zone | uppercase }}</div>
+      <div class="cluster-card__img">
+        <img src="assets/dispatch_global.png" alt="zone map" />
+      </div>
+      <div class="cluster-card__stats">
+        <div class="cs">
+          <span class="cs__val">{{ c.storeCount }}</span>
+          <span class="cs__lbl">STORES</span>
+        </div>
+        <div class="cs">
+          <span class="cs__val">{{ c.pendingOrders }}</span>
+          <span class="cs__lbl">ORDERS</span>
+        </div>
+        <div class="cs">
+          <span class="cs__val">{{ c.totalWeightKg | number:'1.0-0' }}<em>KG</em></span>
+          <span class="cs__lbl">QUEUED</span>
+        </div>
+      </div>
+      <div class="cluster-card__badge" [class.ready]="c.readyToDispatch">
+        {{ c.readyToDispatch ? '✓ READY TO DISPATCH' : '⏳ BUILDING...' }}
+      </div>
+    </div>
+
+    <!-- Fallback if no clusters loaded -->
+    <div class="cluster-placeholder" *ngIf="clusters.length === 0">
+      <div class="cluster-placeholder__zone">NORTH</div>
+      <div class="cluster-placeholder__zone">SOUTH</div>
+      <div class="cluster-placeholder__zone">EAST</div>
+      <div class="cluster-placeholder__zone">WEST</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER STRIP -->
+<footer class="footer-strip">
+  <div class="footer-strip__left">
+    <span class="label">OMNISHELFLINK · PUNE OPERATIONS</span>
+    <span *ngIf="lastRefreshed" class="label">
+      LAST UPDATED {{ lastRefreshed | date:'HH:mm:ss' }}
+    </span>
+  </div>
+  <div class="footer-strip__right">
+    <span class="label">KIRANA RETAIL &amp; FMCG DISTRIBUTION</span>
+  </div>
+</footer>
